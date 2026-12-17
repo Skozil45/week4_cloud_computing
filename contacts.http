@@ -1,0 +1,60 @@
+### Uji REST API Kirimin: akun + kontak penerima
+### Sebelumnya jalankan database/supabase/contacts.sql di Supabase SQL Editor.
+@baseUrl = http://week4_cloud_computing.test
+@id = 1
+### Isi dengan access_token dari respons login
+@token = paste-access-token-here
+
+### DAFTAR
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+Accept: application/json
+
+{ "name": "Dina", "email": "dina@example.com", "password": "rahasia123" }
+
+### MASUK — salin access_token ke @token
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+Accept: application/json
+
+{ "email": "dina@example.com", "password": "rahasia123" }
+
+### AKUN SAYA
+GET {{baseUrl}}/api/auth/me
+Authorization: Bearer {{token}}
+
+### TAMBAH KONTAK
+POST {{baseUrl}}/api/contacts
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{ "name": "Raka", "email": "raka@example.com", "note": "Teman kampus" }
+
+### SEMUA KONTAK
+GET {{baseUrl}}/api/contacts
+Authorization: Bearer {{token}}
+
+### SATU KONTAK
+GET {{baseUrl}}/api/contacts/{{id}}
+Authorization: Bearer {{token}}
+
+### UBAH KONTAK
+PUT {{baseUrl}}/api/contacts/{{id}}
+Content-Type: application/json
+Accept: application/json
+Authorization: Bearer {{token}}
+
+{ "name": "Raka Pratama", "email": "raka@example.com", "note": "Ulang tahun 12 Mei" }
+
+### HAPUS KONTAK
+DELETE {{baseUrl}}/api/contacts/{{id}}
+Authorization: Bearer {{token}}
+
+### Uji error — id yang tidak ada (harus 404)
+GET {{baseUrl}}/api/contacts/999999
+Authorization: Bearer {{token}}
+
+### KELUAR
+POST {{baseUrl}}/api/auth/logout
+Authorization: Bearer {{token}}

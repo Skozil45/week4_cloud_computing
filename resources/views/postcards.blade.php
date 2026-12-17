@@ -29,7 +29,7 @@
             </div>
             <div class="field">
                 <label for="email">Email Tujuan</label>
-                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Masukkan email penerima" value="{{ old('email') }}" aria-describedby="email-error" @if($errors->has('email')) aria-invalid="true" @endif>
+                <input id="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="Masukkan email penerima" value="{{ old('email', request()->string('to')->limit(254, '')) }}" aria-describedby="email-error" @if($errors->has('email')) aria-invalid="true" @endif>
                 <p id="email-error" class="field-error">@error('email'){{ $message }}@enderror</p>
             </div>
             <div class="field">
@@ -68,6 +68,7 @@
             <button type="submit" id="send-button"><span>Kirim kartu sekarang</span></button>
             <p id="sending-status" role="status"></p>
             <p class="send-note">Gambar dan pesan akan dikirim ke email tujuan.<br>Salinan JPG ikut terlampir.</p>
+            <p class="alt-link">Simpan kontak penerima? <a href="{{ route('login') }}">Masuk di sini</a></p>
         </form>
     </main>
 </body>
